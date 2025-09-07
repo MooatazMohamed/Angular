@@ -1,0 +1,20 @@
+<div class="row">
+    <h1 class="text-center mt-2">Total Order Price :{{totalOrderPrice}}</h1>
+    <select class="form-select" aria-label="Default select example" name="" id="" [(ngModel)]="selectedCategoryId">
+        <option *ngFor="let category of categories" [value]="category.id">{{category.name}}</option>
+    </select>
+    <h1>{{selectedCategoryId}}</h1>
+    <button (click)="change()">click</button>
+    <div class="col-md-3" *ngFor="let product of products">
+        <div class="card mt-5" style="width: 19rem;">
+            <img [src]="product.imgUrl" class="card-img-top" alt="{{product.name}}">
+            <div class="card-body">
+                <h5 class="card-title">{{ product.name }}</h5>
+                <p class="card-text">Price: {{ product.price }}</p>
+                <p class="card-text">Quantity: {{ product.quantity }}</p>
+                <input type="number" #count>
+                <button class="btn btn-primary success" (click)="buy(product.price,count.value)">Buy</button>
+            </div>
+        </div>
+    </div>
+</div>
